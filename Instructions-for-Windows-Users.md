@@ -27,7 +27,7 @@ library("scales")
 # Set working directory to where your model is 
 setwd('/AtlantisModel')
 
-# Run create_vadt()
+# Run create_vadt() function
 # This function has the following arguments
 # - outdir - The name of the Atlantis output directory
 # - fgfile - The functional group CSV file
