@@ -1,10 +1,17 @@
 Windows users may be unable to install `vat` because of issues associated with the `ncdf4` library. 
 
-Window users first should install `ncdf4` as a binary using the instructions [here](http://cirrus.ucsd.edu/~pierce/ncdf/) and should download one of the ZIP files for MS-Windows depending on whether they have a 32- or 64-bit operating system. Once a ZIP file has been downloaded (presuming it's saved to Downloads), it should be installed by typing the following in `R`:
+Window users should first install `ncdf4` as a binary using the instructions [here](http://cirrus.ucsd.edu/~pierce/ncdf/) and should download one of the ZIP files for MS-Windows depending on whether they have a 32- or 64-bit operating system. Once a ZIP file has been downloaded (presuming it's saved to Downloads), it should be installed by typing the following in `R`:
 ```
 # Assuming you have a 64-bit operating system
 install.packages("Downloads/ncdf4_1.12.zip", repo = NULL)  
 ``` 
+
+Second, you will need to install the following:
+```
+install.packages("devtools", "plyr", "dplyr", "tidy", 
+        "stringr", "shiny", "DT", "markdown", "ggplot2", "scales")
+```
+
 
 Then, you'll need to run the following code. I would recommend saving the code in an R script.
 
