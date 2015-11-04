@@ -56,6 +56,28 @@ obj <- create_vadt(outdir = "ZooBio/", fgfile = "GroupsIceland.csv",
  ncout = "OutputNoFish", startyear = 1948, toutinc = 30, 
  biolprm = "BiologyNoFishZoo.prm", diet = TRUE)
 
+
+#' The visualizing Atlantis diagnostic tool
+#' 
+#' The visualizing Atlantis diagnostic tool is an interactive Shiny-based tool
+#' for model tuning and calibration. It includes various plots, both aggregated
+#' and unaggregated, that are useful for diagnostic, tuning, and visualizing
+#' output. To use \code{vadt}, the user must first run the \code{create_vadt} 
+#' function which will create an object of class \code{vadt} which can be fed 
+#' to the \code{vadt} function. The user may also run the \code{animate_vadt}
+#' to create the animated GIFs (this is optional). 
+#' 
+#' 
+#'@param obj Object of class vat returned by create_vat
+#'@param anim Directory to stored animated plot created by vat_animate function
+#' (defaults to NULL)
+
+vadt(obj, anim = NULL)
+```
+
+##### Animated Plots (Users)
+If you want animated plots in `vadt`, then you will need to do the following.
+```{r}
 #' Animated Atlantis plots for vadt
 #'
 #' Create animated Atlantis plots of all the tracers
@@ -79,21 +101,5 @@ codes <- read.csv("functionalGroup.csv", header = T, stringsAsFactors = FALSE)
 savedir <- "/home/chris/"
 animate_vadt(bgm = bgm, bmass = bmass, codes = codes$Code, savedir = savedir)
 
-
-
-#' The visualizing Atlantis diagnostic tool
-#' 
-#' The visualizing Atlantis diagnostic tool is an interactive Shiny-based tool
-#' for model tuning and calibration. It includes various plots, both aggregrated
-#' and unaggregated, that are useful for diagnostic, tuning, and visualizing
-#' output. To use \code{vadt}, the user must first run the \code{create_vadt} 
-#' function which will create an object of class \code{vadt} which can be fed 
-#' to the \code{vadt} function. The user must also run the \code{animate_vadt}
-#' to create the animated GIFs required my the function. 
-#' 
-#' 
-#'@param obj Object of class vat returned by create_vat
-#'@param anim Directory to stored animated plot created by vat_animate function
-#' (defaults to NULL)
-
-vadt(obj, anim = NULL)
+vadt(obj, anim = "/home/chris")
+```
