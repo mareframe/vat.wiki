@@ -53,7 +53,8 @@ setwd('/AtlantisModel')
 #'@param diet Include diagnostic diet plots? default is TRUE
 
 obj <- create_vadt(outdir = "ZooBio/", fgfile = "GroupsIceland.csv", 
- ncout = "OutputNoFish", startyear = 1948, toutinc = 30, biolprm = "BiologyNoFishZoo.prm", diet = TRUE)
+ ncout = "OutputNoFish", startyear = 1948, toutinc = 30, 
+ biolprm = "BiologyNoFishZoo.prm", diet = TRUE)
 
 #' Animated Atlantis plots for vadt
 #'
@@ -87,10 +88,12 @@ animate_vadt(bgm = bgm, bmass = bmass, codes = codes$Code, savedir = savedir)
 #' and unaggregated, that are useful for diagnostic, tuning, and visualizing
 #' output. To use \code{vadt}, the user must first run the \code{create_vadt} 
 #' function which will create an object of class \code{vadt} which can be fed 
-#' to the \code{vadt} function. The user must also run the \code{animate_vadt} to create the animated GIFs required my the function. 
+#' to the \code{vadt} function. The user must also run the \code{animate_vadt}
+#' to create the animated GIFs required my the function. 
 #' 
 #' 
 #'@param obj Object of class vat returned by create_vat
-#'@param anim Directory to stored animated plot created by vat_animate function (defaults to NULL)
+#'@param anim Directory to stored animated plot created by vat_animate function
+#' (defaults to NULL)
 
 vadt(obj, anim = NULL)
