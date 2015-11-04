@@ -7,7 +7,7 @@ install.packages("Downloads/ncdf4_1.12.zip", repo = NULL)
 ``` 
 
 Second, you will need to install the following:
-```
+```{r}
 install.packages(c("devtools", "plyr", "dplyr", "tidy", "stringr",
  "shiny", "DT", "markdown", "ggplot2", "scales", "animation", "gridExtra"))
 ```
