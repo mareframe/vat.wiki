@@ -8,7 +8,7 @@ Window users need to install `ncdf4` as a binary using the instructions [here](h
 install.packages("Downloads/ncdf4_1.12.zip", repo = NULL)  
 ``` 
 
-##### Required for R code for vadt 
+##### Required code for vadt 
 Then, you'll need to run the following code, you need to install these packages.
 ```{r}
 install.packages(c("devtools", "plyr", "dplyr", "tidy", "stringr",
