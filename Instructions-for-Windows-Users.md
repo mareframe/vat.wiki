@@ -8,8 +8,8 @@ install.packages("Downloads/ncdf4_1.12.zip", repo = NULL)
 
 Second, you will need to install the following:
 ```
-install.packages("devtools", "plyr", "dplyr", "tidy", 
-        "stringr", "shiny", "DT", "markdown", "ggplot2", "scales")
+install.packages("devtools", "plyr", "dplyr", "tidy", "stringr",
+ "shiny", "DT", "markdown", "ggplot2", "scales", "animation", "gridExtra")
 ```
 
 
@@ -30,23 +30,52 @@ library("DT")
 library("markdown")
 library("ggplot2")
 library("scales")
+library("animation")
+library("gridExtra")
 
 # Set working directory to where your model is 
 setwd('/AtlantisModel')
 
-# Run create_vadt() function
-# This function has the following arguments
-# - outdir - The name of the Atlantis output directory
-# - fgfile - The functional group CSV file
-# - ncout - The name of the output files (excluding the .nc suffix)
-# - startyear - The start year of the model
-# - toutinc - How often is output being written? (in days)
-# - biolprm - The name of the biology parameter file
-# - diet - Whether diet diagnostics are being reported (this needs to be set up in the run prm file). Defaults to true
+#' Create a visualizing Atlantis diagnostic tool object
+#' 
+#' This function creates a visualizing Atlantis diagnostic tool object which should be fed to the \code{vadt} function. This object can be quite large and this function may take a little while depending on how long you have run Atlantis for and the complexity of your model.
+#' 
+#'@param outdir Path to Atlantis output directory
+#'@param fgfile Functional group file
+#'@param biolprm Biology parameter file 
+#'@param ncout Name of output ncdf4 file excluding nc suffix (i.e. name given after -o flag)
+#'@param startyear Year that the model starts
+#'@param toutinc Periodicity of writing output (in days)
+#'@param diet Include diagnostic diet plots? default is TRUE
+
 obj <- create_vadt(outdir = "ZooBio/", fgfile = "GroupsIceland.csv", ncout = "OutputNoFish", startyear = 1948, toutinc = 30, biolprm = "BiologyNoFishZoo.prm", diet = TRUE)
 
-# Run the vadt() function
-# Takes two arguments
-# - The name of the object where you saved the output from create_vadt()
-# - anim - The directory where the animated plots are saved.
-vadt(obj, anim = NULL)
+#' Animated Atlantis plots for vadt
+#'
+#' Create animated Atlantis plots of all the tracers
+#' 
+#' This function will create GIFs of all Atlantis tracers by default. WARNING: This can take a while and is not necessary to use \code{vadt}. It is probably much, much better to specify certain groups! This function depends on having the unix command convert installed locally. Convert is part of imagemagick and can be downloaded here: http://www.imagemagick.org/.
+#' 
+#' @param bgm An Atlantis bgm file
+#' @param bmass BoxBiomass.txt file from Atlantis out 
+#' @param interval Speed of animination (unit in seconds)
+#' @param codes Vector of containing all the Atlantis functional group codes needed to create GIFs
+#' @param savedir Where should the gifs be saved?
+
+bgm <- "/path/to/atlantis.bgm"
+bmass <- "/path/to/outputBoxBiomass.txt"
+codes <- read.csv("functionalGroup.csv", header = T, stringsAsFactors = FALSE)
+savedir <- "/home/chris/"
+animate_vadt(bgm = bgm, bmass = bmass, codes = codes$Code, savedir = savedir)
+
+
+
+#' The visualizing Atlantis diagnostic tool
+#' 
+#' The visualizing Atlantis diagnostic tool is an interactive Shiny-based tool for model tuning and calibration. It includes various plots, both aggregrated and unaggregated, that are useful for diagnostic, tuning, and visualizing output. To use \code{vadt}, the user must first run the \code{create_vadt} function which will create an object of class \code{vadt} which can be fed to the \code{vadt} function. The user must also run the \code{animate_vadt} to create the animated GIFs required my the function. 
+#' 
+#' 
+#'@param obj Object of class vat returned by create_vat
+#'@param anim Directory to stored animated plot created by vat_animate function (defaults to NULL)
+
+vadt(obj, anim = "/home/chris")
