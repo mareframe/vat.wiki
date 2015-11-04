@@ -9,10 +9,10 @@ install.packages("Downloads/ncdf4_1.12.zip", repo = NULL)
 Second, you will need to install the following:
 ```{r}
 install.packages(c("devtools", "plyr", "dplyr", "tidy", "stringr",
- "shiny", "DT", "markdown", "ggplot2", "scales", "animation", "gridExtra"))
+ "shiny", "DT", "markdown", "ggplot2", "scales"))
 ```
 
-
+##### Required for vadt 
 Then, you'll need to run the following code. I would recommend saving the code in an R script.
 
 ```{r}
@@ -30,8 +30,6 @@ library("DT")
 library("markdown")
 library("ggplot2")
 library("scales")
-library("animation")
-library("gridExtra")
 
 # Set working directory to where your model is 
 setwd('/AtlantisModel')
@@ -75,10 +73,12 @@ obj <- create_vadt(outdir = "ZooBio/", fgfile = "GroupsIceland.csv",
 vadt(obj, anim = NULL)
 ```
 
-##### Animated Plots (Users)
-If you want animated plots in `vadt`, then you will need to do the following.
+##### Animated Plots (Optional)
+If you want animated plots in `vadt`, then you will need to do the following. Note, this has not been tested on Windows requires imagemagick to be installed.
 ```{r}
-#' Animated Atlantis plots for vadt
+install.packages(c("animation", "gridExtra"))
+library("animation")
+library("gridExtra")
 #'
 #' Create animated Atlantis plots of all the tracers
 #' 
