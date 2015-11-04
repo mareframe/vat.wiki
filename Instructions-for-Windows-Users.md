@@ -76,7 +76,7 @@ vadt(obj, anim = NULL)
 ```
 
 ##### Animated Plots (Optional)
-If you want animated plots in `vadt`, then you will need to do the following. Note, this has not been tested on Windows requires imagemagick to be installed.
+If you want animated plots in `vadt`, then you will need to do the following. Note, this has not been tested on Windows and it requires imagemagick to be installed.
 ```{r}
 install.packages(c("animation", "gridExtra"))
 library("animation")
