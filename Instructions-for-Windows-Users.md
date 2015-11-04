@@ -38,28 +38,38 @@ setwd('/AtlantisModel')
 
 #' Create a visualizing Atlantis diagnostic tool object
 #' 
-#' This function creates a visualizing Atlantis diagnostic tool object which should be fed to the \code{vadt} function. This object can be quite large and this function may take a little while depending on how long you have run Atlantis for and the complexity of your model.
+#' This function creates a visualizing Atlantis diagnostic tool object which
+#' should be fed to the \code{vadt} function. This object can be quite large 
+#' and this function may take a little while depending on how long you have 
+#' run Atlantis for and the complexity of your model.
 #' 
 #'@param outdir Path to Atlantis output directory
 #'@param fgfile Functional group file
 #'@param biolprm Biology parameter file 
-#'@param ncout Name of output ncdf4 file excluding nc suffix (i.e. name given after -o flag)
+#'@param ncout Name of output ncdf4 file excluding nc suffix (i.e. name given
+#' after -o flag)
 #'@param startyear Year that the model starts
 #'@param toutinc Periodicity of writing output (in days)
 #'@param diet Include diagnostic diet plots? default is TRUE
 
-obj <- create_vadt(outdir = "ZooBio/", fgfile = "GroupsIceland.csv", ncout = "OutputNoFish", startyear = 1948, toutinc = 30, biolprm = "BiologyNoFishZoo.prm", diet = TRUE)
+obj <- create_vadt(outdir = "ZooBio/", fgfile = "GroupsIceland.csv", 
+ ncout = "OutputNoFish", startyear = 1948, toutinc = 30, biolprm = "BiologyNoFishZoo.prm", diet = TRUE)
 
 #' Animated Atlantis plots for vadt
 #'
 #' Create animated Atlantis plots of all the tracers
 #' 
-#' This function will create GIFs of all Atlantis tracers by default. WARNING: This can take a while and is not necessary to use \code{vadt}. It is probably much, much better to specify certain groups! This function depends on having the unix command convert installed locally. Convert is part of imagemagick and can be downloaded here: http://www.imagemagick.org/.
+#' This function will create GIFs of all Atlantis tracers by default. 
+#' WARNING: This can take a while and is not necessary to use \code{vadt}. 
+#' It is probably much, much better to specify certain groups! This function 
+#' depends on having the unix command convert installed locally. Convert is 
+#' part of imagemagick and can be downloaded here: http://www.imagemagick.org/.
 #' 
 #' @param bgm An Atlantis bgm file
 #' @param bmass BoxBiomass.txt file from Atlantis out 
 #' @param interval Speed of animination (unit in seconds)
-#' @param codes Vector of containing all the Atlantis functional group codes needed to create GIFs
+#' @param codes Vector of containing all the Atlantis functional group codes needed
+#' to create GIFs
 #' @param savedir Where should the gifs be saved?
 
 bgm <- "/path/to/atlantis.bgm"
@@ -72,10 +82,15 @@ animate_vadt(bgm = bgm, bmass = bmass, codes = codes$Code, savedir = savedir)
 
 #' The visualizing Atlantis diagnostic tool
 #' 
-#' The visualizing Atlantis diagnostic tool is an interactive Shiny-based tool for model tuning and calibration. It includes various plots, both aggregrated and unaggregated, that are useful for diagnostic, tuning, and visualizing output. To use \code{vadt}, the user must first run the \code{create_vadt} function which will create an object of class \code{vadt} which can be fed to the \code{vadt} function. The user must also run the \code{animate_vadt} to create the animated GIFs required my the function. 
+#' The visualizing Atlantis diagnostic tool is an interactive Shiny-based tool
+#' for model tuning and calibration. It includes various plots, both aggregrated
+#' and unaggregated, that are useful for diagnostic, tuning, and visualizing
+#' output. To use \code{vadt}, the user must first run the \code{create_vadt} 
+#' function which will create an object of class \code{vadt} which can be fed 
+#' to the \code{vadt} function. The user must also run the \code{animate_vadt} to create the animated GIFs required my the function. 
 #' 
 #' 
 #'@param obj Object of class vat returned by create_vat
 #'@param anim Directory to stored animated plot created by vat_animate function (defaults to NULL)
 
-vadt(obj, anim = "/home/chris")
+vadt(obj, anim = NULL)
